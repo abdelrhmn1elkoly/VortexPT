@@ -1,0 +1,6 @@
+{
+  "latest_version": "1.6.0",
+  "release_date": "2026-12-06",
+  "download_url": "https://github.com/abdelrhmn1elkoly/VortexPT/releases/download/v1.6.0/VortexPT-Setup-1.6.0.exe",
+  "release_notes": "Vortex PT 1.6.0 Release:\n• Unified Desktop UI: Fully retired WinUI 3 to focus 100% on the fast native Fluent Desktop UI.\n• Settings & UX Redesign: Added Contextual Quick Settings Drawer (Ctrl+Shift+,), Ctrl+K Jump-to-Setting search, Engineering Presets (Kholy / ACI 318 / BS 8110), JSON Profile Import/Export, and Live Detailing Preview.\n• Rebar v2 Launch: Official release of the ACI 318-25 & Kholy RFT Dynamic Blocks tab with DXF fallback.\n• Engine & Test Stabilization: Fixed 3D clash detection chair-conflict defaults and RAM Concept chair visibility.\n• Cloud Admin Security: Replaced client-side service_role key with Supabase Auth + strict RLS."
+}
