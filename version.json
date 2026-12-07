@@ -1,0 +1,6 @@
+{
+  "latest_version": "2.0.0",
+  "release_date": "2026-12-07",
+  "download_url": "https://github.com/abdelrhmn1elkoly/VortexPT/releases/download/v2.0.0/VortexPT-Setup-2.0.0.exe",
+  "release_notes": "Vortex PT 2.0.0 Release:\n• Interactive Edit Mode: Drag control points & chairs in Plan & Profile Viewer, add High/Low points, and recompute chairs on exit.\n• Hardened 3-Tier DWG Export Pipeline: Direct /i DXF-to-DWG conversion (fixes empty drawings), Arabic path support, ODA File Converter Tier 2 fallback, Target DWG Format selector (2018-2027 / 2013-2017), and Rebar SECURELOAD fallback.\n• Anti-Weaving & Cover Pinpoint: Detects tendon weaving knots, provides Auto Resolve vs Edit Manually, and pinpoints cover violations on Profile Viewer.\n• Site Stressing Report & Mesh Weight: Exports Excel + printable HTML Site Stressing Logs (±7% tolerance) and computes exact Net Area 2-way Slab Mesh weights.\n• 3D Viewport & Visual Fixes: Fixed longitudinal chair rotation after tab switches, concave L-slab ear-clipping triangulation, Rebar hook directions, and upgraded 3D depth sorting + legend."
+}
