@@ -4,6 +4,18 @@ All notable changes to the **Vortex PT** Post-Tensioning Shop Drawing & Analysis
 
 ---
 
+## [2.0.1] - 2026-12-07
+
+### 🚀 Highlights: Interactive Edit Mode, 3-Tier DWG Pipeline, Anti-Weaving & Site Stressing Report
+
+### Added & Improved
+- **Interactive Edit Mode**: Drag control points and chairs in Plan & Profile Viewer, add High/Low points, recompute chairs on exit, and save `.vortex.json`.
+- **Hardened 3-Tier DWG Pipeline**: Fixed empty DWG exports (`/i` direct open), Arabic/Unicode path safety, ODA File Converter Tier 2 fallback, `2018`/`2013` format selector, and Rebar `SECURELOAD` fallback.
+- **Anti-Weaving & Cover Pinpoint**: `TENDON_WEAVING_KNOT` detection, `Auto Resolve` vs `Edit Manually`, and `ProfileViewer` cover violation pinpoint.
+- **Site Stressing Report & Mesh Weight**: Excel + HTML Site Stressing Logs (`±7%` tolerance) and Net Area 2-way Slab Mesh weights.
+- **3D & Visual Fixes**: Longitudinal chair normals after tab switch, concave L-slab triangulation, Rebar hook direction, and 3D depth sorting + legend.
+
+---
 ## [1.6.0] - 2026-12-06
 
 ### 🚀 Highlights: Unified Fluent Desktop, Settings & UX Redesign, Rebar v2 Launch & Security Hardening
