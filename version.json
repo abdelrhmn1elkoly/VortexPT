@@ -1,0 +1,6 @@
+{
+  "latest_version": "2.0.1",
+  "release_date": "2026-12-08",
+  "download_url": "https://github.com/abdelrhmn1elkoly/VortexPT/releases/download/v2.0.1/VortexPT-Setup-2.0.1.exe",
+  "release_notes": "Vortex PT 2.0.1 Release:\n• CAD Edit Studio (Control Points Only): Auto-hides chairs during Edit Mode, displays true raw Control Point elevations, recomputes exact chair heights (profile_elevation - low/high deduction) without soffit blowup, and makes newly drawn tendons immediately selectable.\n• Native RAM Concept (.cpt) Save: Save edited, moved, and newly drawn tendons directly back into a native RAM Concept (.cpt) file via Save Model.\n• Fluent Edit Tools Panel & Resize Fix: Restyled EditToolsPanel with 100% native Fluent Dark components and fixed right-panel width consistency on Maximize / Restore."
+}
