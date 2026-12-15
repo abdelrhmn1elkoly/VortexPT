@@ -1,0 +1,6 @@
+{
+  "latest_version": "3.0.0",
+  "release_date": "2026-12-15",
+  "download_url": "https://github.com/abdelrhmn1elkoly/VortexPT/releases/download/v3.0.0/VortexPT-Setup-3.0.0.exe",
+  "release_notes": "Vortex PT 3.0.0 Release:\n• Primary Rust/Tauri Fluent Desktop Studio: Native Windows 11 Mica Alt shell with React + TypeScript CAD Studio, replacing the legacy Tkinter UI.\n• General Arrangement (GA) Plan & Loading Plan Studios: Full concrete GA formwork plans with interactive CAD Style & Hatches Editor, plus Area/Line/Point Loading Plan & Legend.\n• Bidirectional Model Save & Conversion: Save edited tendons/jacks directly to native RAM Concept (.cpt) or convert between RAM Concept (.cpt) and ADAPT-Builder (.inp) models.\n• Rebar v2 & Kholy RFT V4 Templates: Updated KHOLY RFT DYNAMIC BLOCK V4 templates, 12m stock bar quantization, Interactive Edit Mode, Clash Auto-Solver, and 3-Tier DWG Export.\n• New v3.0.0 Illustrated User Manual: Updated HTML/PDF/in-app manual bundled with the installer, plus seamless in-place upgrade preserving %APPDATA%\\VortexPT."
+}
