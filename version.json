@@ -1,0 +1,6 @@
+{
+  "latest_version": "3.0.2",
+  "release_date": "2026-12-16",
+  "download_url": "https://github.com/abdelrhmn1elkoly/VortexPT/releases/download/v3.0.2/VortexPT-Setup-3.0.2.exe",
+  "release_notes": "Vortex PT 3.0.2 Release:\n• Automatic In-App Auto-Updater & Patch Notes Notifications: Automatically checks GitHub Releases on startup and periodically, shows a floating update notification toast with full Patch Notes, downloads the installer automatically in-app with live progress, and performs a detached silent install + automatic restart.\n• PDF-Only User Manual: Clicking Manual (or pressing F1) now opens the illustrated Vortex_PT_User_Manual.pdf directly without an HTML/text modal.\n• Includes all v3.0.1 & v3.0.0 features: Larger maximized startup window, top-right Model Loading Progress Bar, Rust/Tauri Fluent Desktop Studio, GA & Loading Plan Studios, Bidirectional RAM/ADAPT Save & Convert, and Kholy RFT V4 Templates."
+}
