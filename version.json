@@ -1,0 +1,6 @@
+{
+  "latest_version": "3.0.1",
+  "release_date": "2026-12-16",
+  "download_url": "https://github.com/abdelrhmn1elkoly/VortexPT/releases/download/v3.0.1/VortexPT-Setup-3.0.1.exe",
+  "release_notes": "Vortex PT 3.0.1 Release:\n• Larger Default Startup Window: Opens maximized by default on launch with a spacious 1600×960 centered restore size.\n• Top-Right Model Loading Progress Bar: Fluent progress indicator placed immediately to the left of the Tendon Search bar, showing live extraction, tendon processing, and QA stages while loading .cpt/.adm/.inp models.\n• Includes all v3.0.0 features: Rust/Tauri Fluent Desktop Studio, GA Plan & Loading Plan Studios, Bidirectional RAM/ADAPT Save & Convert, Kholy RFT V4 Templates, and the v3.0.0 User Manual."
+}

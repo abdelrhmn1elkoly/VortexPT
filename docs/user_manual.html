@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vortex PT v3.0.0 — Engineering User Manual &amp; Technical Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --navy-950: #040814;
+    --navy-900: #091529;
+    --navy-800: #0F2347;
+    --slate-900: #0F172A;
+    --slate-800: #1E293B;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748B;
+    --slate-400: #94A3B8;
+    --slate-200: #E2E8F0;
+    --slate-100: #F1F5F9;
+    --slate-50: #F8FAFC;
+    --cyan-400: #38BDF8;
+    --cyan-500: #0EA5E9;
+    --cyan-600: #0284C7;
+    --cyan-700: #0369A1;
+    --accent-orange: #E25C37;
+    --emerald-500: #10B981;
+    --amber-500: #F59E0B;
+    --rose-500: #EF4444;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 16mm 14mm 17mm 14mm;
+    @top-left {
+      content: "VORTEX PT v3.0.0 — ENGINEERING USER MANUAL";
+      font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+      font-size: 7.5pt;
+      color: #64748B;
+      letter-spacing: 0.05em;
+      border-bottom: 0.5pt solid #CBD5E1;
+      padding-bottom: 3pt;
+      margin-bottom: 4pt;
+    }
+    @top-right {
+      content: "POST-TENSIONING CAD & DETAILING STUDIO";
+      font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+      font-size: 7.5pt;
+      color: #64748B;
+      letter-spacing: 0.04em;
+      border-bottom: 0.5pt solid #CBD5E1;
+      padding-bottom: 3pt;
+      margin-bottom: 4pt;
+    }
+    @bottom-left {
+      content: "ACI 318-25 • PTI 6TH ED. • EUROCODE 2";
+      font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+      font-size: 7.5pt;
+      color: #94A3B8;
+      border-top: 0.5pt solid #E2E8F0;
+      padding-top: 3pt;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #0284C7;
+      border-top: 0.5pt solid #E2E8F0;
+      padding-top: 3pt;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
+    @bottom-left { content: none; border: none; }
+    @bottom-right { content: none; border: none; }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.52;
+    color: #1E293B;
+    background-color: #FFFFFF;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ==================== COVER PAGE ==================== */
+  .cover-page {
+    width: 210mm;
+    height: 297mm;
+    padding: 15mm 15mm 13mm 15mm;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(circle at 86% 12%, rgba(56, 189, 248, 0.22), transparent 44%),
+      radial-gradient(circle at 14% 86%, rgba(226, 92, 55, 0.16), transparent 44%),
+      linear-gradient(140deg, #040814 0%, #091529 52%, #0F2347 100%);
+    color: #F8FAFC;
+    position: relative;
+  }
+
+  .cover-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .cover-top,
+  .cover-hero-wrap,
+  .cover-bottom {
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .cover-logo-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cover-logo-group img {
+    height: 40px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(56, 189, 248, 0.13);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #38BDF8;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 7.8pt;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .cover-whatsapp-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    color: #6EE7B7;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .cover-title {
+    font-family: 'Chakra Petch', 'Segoe UI', sans-serif;
+    font-size: 40pt;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 4px 0 6px 0;
+  }
+
+  .cover-title span {
+    color: #38BDF8;
+    text-shadow: 0 0 28px rgba(56, 189, 248, 0.5);
+  }
+
+  .cover-version-tag {
+    display: inline-block;
+    vertical-align: middle;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11pt;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #0284C7, #0EA5E9);
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-left: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .cover-sub-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    color: #7DD3FC;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .cover-subtitle {
+    font-size: 10.5pt;
+    font-weight: 400;
+    color: #CBD5E1;
+    line-height: 1.48;
+    max-width: 175mm;
+    margin: 0;
+  }
+
+  .cover-hero-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(14, 165, 233, 0.2);
+    background: #020617;
+    margin: 10px 0;
+  }
+
+  .cover-hero-wrap img {
+    width: 100%;
+    max-height: 108mm;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .cover-hero-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    background: rgba(9, 21, 41, 0.95);
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 7.5pt;
+    color: #94A3B8;
+  }
+
+  .cover-hero-bar strong {
+    color: #38BDF8;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .cover-meta-item {
+    font-family: 'IBM Plex Mono', monospace;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: 7px;
+    padding: 8px 10px;
+  }
+
+  .cover-meta-label {
+    font-size: 6.8pt;
+    color: #38BDF8;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+
+  .cover-meta-val {
+    font-size: 8pt;
+    font-weight: 600;
+    color: #F1F5F9;
+    line-height: 1.35;
+  }
+
+  /* ==================== INTERIOR STRUCTURE ==================== */
+  .chapter {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2.5px solid #0284C7;
+    padding-bottom: 8px;
+    margin: 0 0 14px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .chapter-num {
+    background: linear-gradient(135deg, #091529, #0284C7);
+    color: #FFFFFF;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12pt;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  .chapter-title-wrap {
+    flex: 1;
+  }
+
+  .chapter-title {
+    font-family: 'Chakra Petch', 'Segoe UI', sans-serif;
+    font-size: 18pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .chapter-subtitle {
+    font-size: 8.8pt;
+    color: #64748B;
+    margin: 2px 0 0 0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Chakra Petch', 'Segoe UI', sans-serif;
+    color: #0F172A;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h2 {
+    font-size: 12.2pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 15px 0 7px 0;
+    border-left: 3.5px solid #0284C7;
+    padding-left: 9px;
+  }
+
+  h3 {
+    font-size: 10.2pt;
+    font-weight: 600;
+    color: #1E293B;
+    margin: 11px 0 5px 0;
+  }
+
+  p {
+    margin: 0 0 8px 0;
+  }
+
+  ul, ol {
+    margin: 0 0 9px 0;
+    padding-left: 18px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  /* ==================== TOC & HIGHLIGHTS ==================== */
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 10px 0 14px 0;
+  }
+
+  .toc-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 8px 10px;
+    break-inside: avoid;
+  }
+
+  .toc-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #0284C7;
+    padding: 3px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .toc-name {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.25;
+  }
+
+  .toc-desc {
+    font-size: 8pt;
+    color: #64748B;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  /* ==================== GRIDS & CARDS ==================== */
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin: 10px 0;
+  }
+
+  .spec-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 9px 11px;
+    break-inside: avoid;
+  }
+
+  .spec-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 7.3pt;
+    font-weight: 600;
+    color: #0284C7;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 3px;
+  }
+
+  .spec-value {
+    font-size: 9pt;
+    font-weight: 600;
+    color: #0F172A;
+    line-height: 1.35;
+  }
+
+  .spec-sub {
+    font-size: 8pt;
+    color: #475569;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+
+  /* ==================== FIGURES ==================== */
+  .figure-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 7px;
+    margin: 11px 0;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+  }
+
+  .figure-img-wrap {
+    border-radius: 5px;
+    overflow: hidden;
+    background: #0B0F17;
+    border: 1px solid #1E293B;
+  }
+
+  .figure-img-wrap img {
+    width: 100%;
+    max-height: 110mm;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .figure-caption {
+    font-size: 8.2pt;
+    color: #475569;
+    padding: 6px 4px 1px 4px;
+    line-height: 1.38;
+  }
+
+  .figure-caption strong {
+    font-family: 'IBM Plex Mono', monospace;
+    color: #0284C7;
+    margin-right: 4px;
+  }
+
+  /* ==================== CALLOUTS & FORMULAS ==================== */
+  .callout {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin: 10px 0;
+    font-size: 8.9pt;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .callout-icon {
+    font-size: 12pt;
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+
+  .callout-body {
+    flex: 1;
+  }
+
+  .callout-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    margin-bottom: 2px;
+  }
+
+  .callout-info {
+    background: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    border-left: 4px solid #0284C7;
+    color: #0C4A6E;
+  }
+
+  .callout-tip {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-left: 4px solid #10B981;
+    color: #14532D;
+  }
+
+  .callout-warn {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #F59E0B;
+    color: #78350F;
+  }
+
+  .callout-critical {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-left: 4px solid #EF4444;
+    color: #7F1D1D;
+  }
+
+  .formula-box {
+    break-inside: avoid;
+    background: #0F172A;
+    color: #E2E8F0;
+    border: 1px solid #1E293B;
+    border-left: 4px solid #38BDF8;
+    border-radius: 6px;
+    padding: 9px 13px;
+    margin: 9px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9pt;
+  }
+
+  .formula-box .f-label {
+    font-size: 7.3pt;
+    text-transform: uppercase;
+    color: #38BDF8;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+
+  /* ==================== TABLES ==================== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 9px 0 11px 0;
+    font-size: 8.5pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background: #0B1324;
+    color: #F8FAFC;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 6px 8px;
+    border: 1px solid #1E293B;
+  }
+
+  td {
+    padding: 5.5px 8px;
+    border: 1px solid #CBD5E1;
+    color: #334155;
+    vertical-align: top;
+    line-height: 1.38;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #F8FAFC;
+  }
+
+  /* ==================== INLINE BADGES ==================== */
+  kbd {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 7.8pt;
+    font-weight: 600;
+    color: #0F172A;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+  }
+
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    background: #F1F5F9;
+    color: #0369A1;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 8.2pt;
+  }
+
+  .pill-tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 7.2pt;
+    font-weight: 600;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    background: #E0F2FE;
+    color: #0369A1;
+    border: 1px solid #BAE6FD;
+  }
+
+  .pill-new {
+    background: #DCFCE7;
+    color: #166534;
+    border-color: #86EFAC;
+  }
+
+  .pill-crit {
+    background: #FEE2E2;
+    color: #991B1B;
+    border-color: #FCA5A5;
+  }
+
+  .pipeline {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+    margin: 9px 0;
+    break-inside: avoid;
+  }
+
+  .pipe-step {
+    flex: 1;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-top: 3px solid #0284C7;
+    border-radius: 6px;
+    padding: 7px 8px;
+  }
+
+  .pipe-step .p-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 7.2pt;
+    font-weight: 700;
+    color: #0284C7;
+  }
+
+  .pipe-step .p-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 2px 0;
+  }
+
+  .pipe-step .p-desc {
+    font-size: 7.7pt;
+    color: #475569;
+    line-height: 1.3;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover-page">
+  <div class="cover-top">
+    <div class="cover-brand-row">
+      <div class="cover-logo-group">
+        <img src="assets/logo.png" alt="Vortex PT Logo">
+        <div class="cover-badge">
+          <span>●</span> Official Engineering Documentation • Release v3.0.0
+        </div>
+      </div>
+      <div class="cover-whatsapp-pill">
+        <span>💬</span> WhatsApp Direct Support: +20 155 222 8306
+      </div>
+    </div>
+
+    <div class="cover-title">
+      VORTEX <span>PT</span> <span class="cover-version-tag">v3.0.0</span>
+    </div>
+    <div class="cover-sub-badge">Post-Tensioning CAD &amp; Detailing Studio</div>
+    <p class="cover-subtitle">
+      Complete Technical Manual for the Unified Fluent Desktop Studio: RAM Concept &amp; ADAPT-Builder Bidirectional Conversion, Interactive 2D/3D Tendon Editing, 3D Clash Auto-Solver, GA &amp; Loading Plans, ACI 318-25 Rebar Studio, and Automated AutoCAD DWG Production.
+    </p>
+  </div>
+
+  <div class="cover-hero-wrap">
+    <img src="assets/screenshots/v3_02_model_loaded.jpg" alt="Vortex PT v3.0.0 Main Structural Workspace">
+    <div class="cover-hero-bar">
+      <span><strong>WORKSPACE:</strong> Model 2D Plan • Longitudinal Profile Dock • Project Metrics HUD</span>
+      <span><strong>ENGINE:</strong> v3.0.0 • AutoCAD 2027 (accoreconsole)</span>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Structural Engines</div>
+        <div class="cover-meta-val">RAM Concept (.cpt/.cpt8)<br>ADAPT (.adm/.inb/.inp)</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">CAD &amp; BIM Outputs</div>
+        <div class="cover-meta-val">AutoCAD DWG / DXF<br>Excel &amp; Stressing Logs</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Design Standards</div>
+        <div class="cover-meta-val">ACI 318-25 • PTI 6th<br>Eurocode 2 EN 1992</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Direct Support</div>
+        <div class="cover-meta-val">WhatsApp +20 155 222 8306<br>24/7 Cloud Licensing</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS & WHAT'S NEW ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">TOC</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Table of Contents &amp; What's New in v3.0.0</div>
+      <div class="chapter-subtitle">14-Chapter Engineering Reference &amp; Studio Architecture Overview</div>
+    </div>
+  </div>
+
+  <div class="toc-grid">
+    <div class="toc-card">
+      <span class="toc-badge">CH 01</span>
+      <div>
+        <div class="toc-name">Platform Overview &amp; v3.0.0 Studio UI</div>
+        <div class="toc-desc">Rust/Tauri Fluent shell, Navigation Rail, Toolbar &amp; Command Palette (Ctrl+K).</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 02</span>
+      <div>
+        <div class="toc-name">Model Import &amp; Bidirectional Conversion</div>
+        <div class="toc-desc">RAM Concept (.cpt), ADAPT (.adm/.inb/.inp) &amp; Save/Convert (Ctrl+S).</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 03</span>
+      <div>
+        <div class="toc-name">2D Viewport, Layers &amp; CAD Edit Mode</div>
+        <div class="toc-desc">12 Drawing Layers, Minimap, CAD Snaps (F3), Ortho (F8) &amp; Undo/Redo.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 04</span>
+      <div>
+        <div class="toc-name">Parabolic Profiling &amp; Chair Engineering</div>
+        <div class="toc-desc">Longitudinal Profile Dock, CGS formulas, Wide Beams &amp; Datum modes.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 05</span>
+      <div>
+        <div class="toc-name">General Arrangement (GA) Plan &amp; Style</div>
+        <div class="toc-desc">Concrete summary, GA Legend &amp; Interactive GA Style/Hatches Editor.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 06</span>
+      <div>
+        <div class="toc-name">Structural Loading Plan &amp; Legend</div>
+        <div class="toc-desc">Area, Line &amp; Point load extraction, SDL/Live tables &amp; DWG export.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 07</span>
+      <div>
+        <div class="toc-name">3D Viewport, Clash Detection &amp; Solver</div>
+        <div class="toc-desc">3D Orbit/Presets, Duct Penetration checks &amp; Anti-Weaving Auto-Resolver.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 08</span>
+      <div>
+        <div class="toc-name">Engineering Compliance &amp; QA Alerts</div>
+        <div class="toc-desc">Local-datum Cover checks, Two-Live thresholds &amp; Dead-Dead checks.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 09</span>
+      <div>
+        <div class="toc-name">Minimum Reinforcement (Rebar BETA)</div>
+        <div class="toc-desc">ACI 318-25 Auto-Draw Min RFT, 12m Stock Ladder &amp; Kholy RFT blocks.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 10</span>
+      <div>
+        <div class="toc-name">Schedules, Column Toggles &amp; Takeoff</div>
+        <div class="toc-desc">5 Schedule tabs, 2-Line Export Switches, Grout Volume &amp; Stressing Log.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 11</span>
+      <div>
+        <div class="toc-name">Fast CAD Export &amp; AutoCAD Standards</div>
+        <div class="toc-desc">AutoCAD 2012–2028+ discovery, Formwork grouping &amp; BLOQUE1 tags.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 12</span>
+      <div>
+        <div class="toc-name">Quick Settings, Preferences &amp; Templates</div>
+        <div class="toc-desc">Context Quick Drawer, 51+ Settings, AppData templates &amp; Mica themes.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 13</span>
+      <div>
+        <div class="toc-name">Cloud Licensing &amp; Silent Auto-Updates</div>
+        <div class="toc-desc">Hardware-locked Supabase keys, 30-day offline lease &amp; silent upgrades.</div>
+      </div>
+    </div>
+    <div class="toc-card">
+      <span class="toc-badge">CH 14</span>
+      <div>
+        <div class="toc-name">Shortcuts, Strand Specs &amp; Support</div>
+        <div class="toc-desc">Complete keybindings, 0.5"/0.6" strand tables &amp; WhatsApp support.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Major Engineering &amp; Studio Upgrades in Vortex PT v3.0.0</h2>
+  <div class="card-grid-3">
+    <div class="spec-box">
+      <div class="spec-label">1. Fluent Desktop Studio</div>
+      <div class="spec-value">Rust/Tauri + React + Python v3.0.0</div>
+      <div class="spec-sub">Hardware-accelerated 2D/3D canvas, Mica Alt/Mica/Dark Solid backdrops, and Command Palette (<code>Ctrl+K</code>).</div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">2. Bidirectional Conversion</div>
+      <div class="spec-value">RAM (.cpt) &harr; ADAPT (.inp)</div>
+      <div class="spec-sub">Save edited models back to native <code>.cpt</code> with FE mesh generation or convert between RAM Concept and ADAPT-Builder.</div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">3. 3D Clash Auto-Solver</div>
+      <div class="spec-value">Anti-Weaving Clearance Engine</div>
+      <div class="spec-sub">Inspect 3D duct penetrations and weaving knots in 2D/3D, resolve with 1 click, or manually adjust elevations with undo.</div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">4. Interactive CAD Edit Mode</div>
+      <div class="spec-value">Live Control Points &amp; Snaps</div>
+      <div class="spec-sub">Move tendons, draw new runs, edit high/low points with <code>F3</code> Object Snaps, <code>F8</code> Ortho, and <code>Ctrl+Z/Y</code> undo/redo.</div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">5. GA &amp; Loading Plan Studios</div>
+      <div class="spec-value">Formwork &amp; Load DWG Export</div>
+      <div class="spec-sub">Dedicated GA Plan with custom ACI hatches/linetypes and Loading Plan extracting SDL, Live &amp; Point loads.</div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">6. Rebar (BETA) &amp; Stressing Log</div>
+      <div class="spec-value">ACI 318-25 &amp; PTI &plusmn;7% Reports</div>
+      <div class="spec-sub">Auto-Draw Min RFT with 12m stock bar snapping, Kholy RFT dynamic blocks, and Site Stressing Execution reports.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 1: PLATFORM OVERVIEW ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">01</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Platform Overview &amp; v3.0.0 Studio Interface</div>
+      <div class="chapter-subtitle">Post-Tensioning CAD &amp; Detailing Studio Architecture</div>
+    </div>
+  </div>
+
+  <h2>1.1 Autonomous Engineering Architecture</h2>
+  <p>
+    <strong>Vortex PT v3.0.0</strong> is a next-generation desktop engineering suite built on a native <strong>Rust / Tauri</strong> Fluent shell paired with the autonomous <strong>Vortex PT Python Engine v3.0.0</strong>. It bridges finite-element post-tensioned design software (<strong>Bentley RAM Concept</strong> and <strong>ADAPT-Builder</strong>) directly to construction-ready <strong>AutoCAD (.dwg / .dxf)</strong> shop drawings, GA formwork plans, loading plans, minimum reinforcement layouts, and Excel fabrication schedules.
+  </p>
+
+  <div class="callout callout-info">
+    <div class="callout-icon">ℹ</div>
+    <div class="callout-body">
+      <div class="callout-title">Zero Host FEA License Required &amp; 100% Offline Capable</div>
+      Vortex PT parses proprietary binary <code>.cpt</code> / <code>.cpt8</code> and <code>.adm</code> / <code>.inb</code> / <code>.inp</code> files natively. Drafting and site workstations do <strong>not</strong> require Bentley RAM Concept or ADAPT-Builder installed or licensed.
+    </div>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-img-wrap">
+      <img src="assets/screenshots/v3_01_welcome_workspace.jpg" alt="Vortex PT v3.0.0 Welcome Workspace">
+    </div>
+    <div class="figure-caption">
+      <strong>Figure 1.1:</strong> Vortex PT v3.0.0 Structural Workspace on launch. Shows the 7-workspace Navigation Rail (left), Top Command Toolbar, 12-Layer Drawing Layers sidebar, Project Metrics HUD, Longitudinal Profile Dock, and live Engine v3.0.0 status bar with AutoCAD 2027 (<code>accoreconsole</code>) ready.
+    </div>
+  </div>
+
+  <h2>1.2 Navigation Rail &amp; Top Command Toolbar</h2>
+  <div class="card-grid-2">
+    <div class="spec-box">
+      <div class="spec-label">Left Navigation Rail (Collapsible via ☰)</div>
+      <div class="spec-sub">
+        <strong>1. Model:</strong> 2D CAD Plan, Profile Viewer, Edit Mode &amp; Inspector.<br>
+        <strong>2. GA Plan:</strong> General Arrangement concrete plan &amp; CAD style editor.<br>
+        <strong>3. Loading:</strong> Area, Line &amp; Point load plan + legend.<br>
+        <strong>4. Tables:</strong> Cutting lengths, Chair summary &amp; Project Takeoff.<br>
+        <strong>5. Rebar (BETA):</strong> ACI 318-25 Min RFT &amp; Kholy dynamic blocks.<br>
+        <strong>6. 3D:</strong> Interactive 3D spatial viewport &amp; Clash Solver.<br>
+        <strong>7. Settings:</strong> 5-category engineering, CAD &amp; license console.
+      </div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">Top Command Toolbar &amp; Status Bar</div>
+      <div class="spec-sub">
+        <strong>Actions:</strong> <code>Open</code>, <code>Reload</code>, <code>Export</code>, <code>Fit</code>, <code>Manual</code>, <code>Warnings</code> (amber badge when issues exist), <code>Quick Settings</code>, <code>Edit</code>, and <code>Save / Convert</code>.<br>
+        <strong>Direction Filter:</strong> Segmented pill (<code>All</code> | <code>Lat (X)</code> | <code>Long (Y)</code>).<br>
+        <strong>Quick Search:</strong> Type any tendon mark (e.g., <code>X-12</code>) and press <kbd>Enter</kbd>.<br>
+        <strong>Command Palette:</strong> Press <kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>Ctrl</kbd>+<kbd>P</kbd> anywhere to jump to tabs, run actions, or locate any tendon.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 2: OPENING, IMPORTING & CONVERSION ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">02</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Opening, Importing &amp; Bidirectional Model Conversion</div>
+      <div class="chapter-subtitle">RAM Concept (.cpt), ADAPT-Builder (.adm / .inp) &amp; Save / Convert Studio</div>
+    </div>
+  </div>
+
+  <h2>2.1 Supported Input Formats &amp; Extraction Fidelity</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Platform</th>
+        <th>Extensions</th>
+        <th>Extracted Structural &amp; PT Data</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Bentley RAM Concept</strong></td>
+        <td><code>*.cpt</code>, <code>*.cpt8</code></td>
+        <td>Slabs, drop panels, sunken/inverted slabs, openings, columns, walls, beams, latitude/longitude tendons, control points, jacks, loading plans, and rebar elements.</td>
+      </tr>
+      <tr>
+        <td><strong>ADAPT-Builder</strong></td>
+        <td><code>*.adm</code> (paired with <code>*.inb</code>/<code>*.inp</code>) or direct <code>*.inp</code></td>
+        <td>Floor Pro, MAT &amp; Edge models. Extracts exact cross-sectional strand area (<code>Aps</code>), End 1 &amp; End 2 theoretical elongations, geometry, and straight-span (<code>prof_type = 8</code>) flat elevations.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.2 ADAPT-Builder Export &amp; Pairing Workflow</h2>
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="p-num">STEP 01</div>
+      <div class="p-title">Export in ADAPT</div>
+      <div class="p-desc">Open your model in ADAPT-Builder and run <strong>File &rarr; Export &rarr; Generic Model (*.inp / *.inb)</strong>.</div>
+    </div>
+    <div class="pipe-step">
+      <div class="p-num">STEP 02</div>
+      <div class="p-title">Match Base Name</div>
+      <div class="p-desc">Save the <code>.inb</code> / <code>.inp</code> beside your <code>.adm</code> file with the exact same name (or in its subfolder / <code>backup/</code>).</div>
+    </div>
+    <div class="pipe-step">
+      <div class="p-num">STEP 03</div>
+      <div class="p-title">Open in Vortex PT</div>
+      <div class="p-desc">Click <strong>Open</strong> (<kbd>Ctrl</kbd>+<kbd>O</kbd>) and select the <code>.adm</code> or <code>.inp</code> file. Vortex PT loads geometry &amp; elongations automatically.</div>
+    </div>
+  </div>
+
+  <h2>2.3 RAM Concept &amp; Geometry Heuristics</h2>
+  <ul>
+    <li><strong>Transverse Beam Steps &amp; Band Crossings:</strong> Tendons crossing transverse band beams or linear ramp steps evaluate smoothly without spurious sag artifacts.</li>
+    <li><strong>Flat Support Invariant:</strong> Intermediate chairs between two equal high-support zones strictly maintain high-point elevation (e.g. <code>155 mm</code>) rather than dipping into artificial mid-span sags.</li>
+    <li><strong>Slanted Edge Collinear Dimensions:</strong> Non-orthogonal slab perimeters generate aligned dimension strings running parallel to exterior concrete edges.</li>
+  </ul>
+
+  <h2>2.4 Save / Convert Structural Model (<kbd>Ctrl</kbd>+<kbd>S</kbd>)</h2>
+  <p>
+    Vortex PT v3.0.0 introduces a full <strong>Bidirectional Save &amp; Model Conversion</strong> engine accessible from the top toolbar (<code>Save / Convert</code>) or <kbd>Ctrl</kbd>+<kbd>S</kbd>. When edits are made in 2D or 3D, an asterisk (<code>Save / Convert *</code>) indicates unsaved changes.
+  </p>
+
+  <div class="card-grid-2">
+    <div class="spec-box">
+      <div class="spec-label">Save / Convert to RAM Concept (.cpt)</div>
+      <div class="spec-value">Save Edited .cpt or Convert ADAPT &rarr; RAM</div>
+      <div class="spec-sub">
+        &bull; <strong>Save Edited:</strong> Writes modified tendons, profiles, and jacks back to native <code>.cpt</code> while preserving existing loads and design strips.<br>
+        &bull; <strong>ADAPT &rarr; RAM:</strong> Creates a native <code>.cpt</code> with slabs, drops, openings, columns, walls, beams, tendons &amp; jacks.<br>
+        &bull; <strong>FE Mesh Generator:</strong> Toggle <em>Generate / Regenerate FE Mesh</em> with configurable element size (<code>0.25–5.0 m</code>, default <code>1.0 m</code>).<br>
+        &bull; <strong>Rebuild from Scratch:</strong> Optional clean <code>.cpt</code> reconstruction for RAM models.
+      </div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">Save / Convert to ADAPT-Builder (.inp)</div>
+      <div class="spec-value">Save Edited .inp or Convert RAM &rarr; ADAPT</div>
+      <div class="spec-sub">
+        &bull; <strong>RAM &rarr; ADAPT:</strong> Converts slabs, drops, openings, columns, walls, beams &amp; tendon profiles into an ADAPT Generic Exchange <code>.INP</code> file.<br>
+        &bull; <strong>Save Edited:</strong> Exports updated geometry and edited tendon profiles back to <code>.INP</code>.<br>
+        &bull; <strong>Include Rebar &amp; Mesh:</strong> Optional toggle to transfer rebar mats and mesh definitions.<br>
+        &bull; <strong>ADAPT Import:</strong> In ADAPT-Builder, use <strong>File &rarr; Import &rarr; Generic ADAPT File (.INP)</strong>, then generate mesh.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 3: 2D VIEWPORT & INTERACTIVE CAD EDITOR ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">03</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">2D Model Viewport, Layers &amp; Interactive CAD Editor</div>
+      <div class="chapter-subtitle">Vector Canvas, 12 Drawing Layers, Inspector &amp; Control-Point CAD Tools</div>
+    </div>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-img-wrap">
+      <img src="assets/screenshots/v3_02_model_loaded.jpg" alt="Vortex PT v3.0.0 Loaded Model Workspace">
+    </div>
+    <div class="figure-caption">
+      <strong>Figure 3.1:</strong> Loaded model <code>6) 8TH FLOOR</code> (37 tendons, 294.6 m&sup2;). Displays the 12-Layer sidebar, Project Metrics HUD, Overview Minimap, Tendon X-8 highlight, Right Element Properties Inspector, and bottom Longitudinal Profile Dock.
+    </div>
+  </div>
+
+  <h2>3.1 Viewport Navigation, Metrics HUD &amp; Right Inspector</h2>
+  <ul>
+    <li><strong>Pan &amp; Zoom:</strong> Middle or Right Mouse drag to pan; Scroll wheel to zoom centered on cursor; <kbd>Spacebar</kbd> or <strong>Fit</strong> to zoom to slab extents; live <code>X / Y</code> coordinates and graphic scale bar at bottom.</li>
+    <li><strong>Overview Minimap:</strong> Floating bottom-right minimap shows the entire floor plate and current camera viewport box for rapid orientation on large slabs.</li>
+    <li><strong>Project Metrics &amp; Element Properties:</strong> Left panel summarizes Slab Area, Dominant Thickness, Drop Panels, Beams, Tendons, Strand Length/Weight, Tendon Rate (<code>m&sup2;/kg</code> &amp; <code>kg/m&sup2;</code>), and Jacks/Anchors. Right Inspector displays selected tendon geometry, expandable <em>Chair Schedule</em>, <strong>Focus</strong>, and <strong>Schedule</strong> buttons.</li>
+  </ul>
+
+  <h2>3.2 Drawing Layers &amp; Interactive CAD Edit Mode</h2>
+  <p>
+    Toggle any of the 12 layers independently or via <strong>All / None</strong>: <code>Slabs (Formwork)</code>, <code>Drop Panels / Caps</code>, <code>Slab Openings</code>, <code>Columns &amp; Walls</code>, <code>Beams</code>, <code>Latitude Tendons</code>, <code>Longitude Tendons</code>, <code>Stressing Jacks</code>, <code>Chair Heights</code>, <code>Control Points Only</code>, <code>CAD Grid</code>, and <code>Collision Points</code> (UI-only clash markers).
+  </p>
+  <p>
+    Click <strong>Edit</strong> in the top toolbar to enter <strong>Control Points Only Edit Mode</strong>. Intermediate chairs are temporarily hidden so you can edit tendon geometry cleanly; clicking <strong>Done Editing</strong> automatically recomputes all physical chairs, elongations, and QA warnings.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Edit Mode Tool / Control</th>
+        <th>Shortcut / Mechanism</th>
+        <th>Engineering Function</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Select / Edit Control Point</strong></td>
+        <td>Drag in 2D / Profile or Numeric Panel</td>
+        <td>Edit exact <code>Elevation (mm)</code>, <code>Station (m)</code>, or type (<code>High</code> / <code>Low</code> / <code>Anchor</code>); delete CP or tendon.</td>
+      </tr>
+      <tr>
+        <td><strong>Move Tendon &amp; Nudge</strong></td>
+        <td>Drag vector or X/Y step nudge</td>
+        <td>Translate an entire tendon run by exact millimeter increments; update Start/End anchor types &amp; strand count.</td>
+      </tr>
+      <tr>
+        <td><strong>Draw New Tendon</strong></td>
+        <td>Multi-point CAD polyline</td>
+        <td>Draw new tendons directly on plan with configured strand count and Start/End anchor types (Live / Dead).</td>
+      </tr>
+      <tr>
+        <td><strong>+ High Point / + Low Point</strong></td>
+        <td>Click along tendon span</td>
+        <td>Insert new high support points or low mid-span sag points directly onto any existing tendon run.</td>
+      </tr>
+      <tr>
+        <td><strong>CAD Object Snaps &amp; Ortho</strong></td>
+        <td><kbd>F3</kbd> Master Snap &bull; <kbd>F8</kbd> Ortho</td>
+        <td>Precision snapping: <code>END</code>, <code>MID</code>, <code>PER</code>, <code>INT</code>, <code>CEN</code>, <code>NEA</code>, plus orthogonal lock and <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> Undo/Redo.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== CHAPTER 4: PARABOLIC PROFILING & CHAIRS ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">04</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Parabolic Tendon Profiling &amp; Chair Engineering</div>
+      <div class="chapter-subtitle">Longitudinal Elevation Viewer, CGS Formulas &amp; Multi-Depth Soffit Rules</div>
+    </div>
+  </div>
+
+  <h2>4.1 Longitudinal Elevation Profile Dock</h2>
+  <p>
+    Selecting any tendon opens its continuous cross-sectional profile in the bottom dock (see Figure 3.1). The profile plots <strong>LIVE JACK</strong> and <strong>DEAD END</strong> badges, centerline elevation tags (<code>CL 140</code>), <code>SOFFIT EL.</code> datum, slab depth callouts (<code>SLAB T=280mm</code>), low/high chair tags (<code>L=35</code>, <code>H=210</code>), intersecting beam sections (e.g., <code>BEAM 200x800</code>), and span dimension strings. Scroll to zoom, drag to pan, and double-click to reset.
+  </p>
+
+  <h2>4.2 Parabolic Mathematics &amp; Chair Calculation Formula</h2>
+  <p>
+    Vortex PT computes multi-span second- and third-degree reverse parabolic curves through High Support Points (<code>Hi</code>), Low Sag Points (<code>Li</code>), and zero-curvature Inflection Points (<code>Xinf</code>). Support chairs are distributed at regular intervals (default <code>1000 mm</code>):
+  </p>
+
+  <div class="formula-box">
+    <div class="f-label">Chair Height Governing Equation</div>
+    Fabricated Chair Height = Tendon Centerline Elevation (CGS) &minus; Deduction Constant
+  </div>
+
+  <ul>
+    <li><strong>Rounding &amp; Physical Clamp:</strong> Heights round to your configured increment (<code>1</code>, <code>2</code>, <code>5</code>, <code>10</code>, or <code>25 mm</code>) with a minimum physical clamp of <code>20 mm</code> to prevent unbuildable fabrication tickets.</li>
+    <li><strong>Anchor Exclusion:</strong> Live Jacking Ends and Dead Cast-In Anchors are physical edge fittings and are automatically excluded from chair summary counts.</li>
+    <li><strong>Anchor Calculation Datum:</strong> Choose whether anchor elevations are referenced from <code>Top of Slab (CL *)</code> or <code>Bottom Soffit</code> in Quick Settings.</li>
+    <li><strong>ADAPT Chair Source:</strong> Toggle between <code>Vortex</code> (recomputed parabolic spacing) or <code>ADAPT Native</code> chair stations.</li>
+  </ul>
+
+  <h2>4.3 Wide Beam &amp; Beam Exit Transition Chair Rules</h2>
+  <div class="card-grid-3">
+    <div class="spec-box">
+      <div class="spec-label">Wide Beams (&gt; 500 mm)</div>
+      <div class="spec-value">Direct Beam Soffit Reference</div>
+      <div class="spec-sub">Tendons running inside wide beams sit directly on the beam soffit formwork without stem depth deduction.</div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">Narrow Stem Beams (&le; 500 mm)</div>
+      <div class="spec-value">Main Slab Soffit + Stem</div>
+      <div class="spec-sub">Tendons crossing narrow stem beams maintain their reference to the main slab soffit with proper stem deductions.</div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">Beam Exit Transitions</div>
+      <div class="spec-value">Zero Depth Bleed</div>
+      <div class="spec-sub">Chairs immediately beyond a deep beam boundary strictly reference the adjacent thinner slab soffit.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 5: GA PLAN & CAD STYLE EDITOR ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">05</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">General Arrangement (GA) Plan &amp; CAD Style Editor</div>
+      <div class="chapter-subtitle">Concrete Formwork Plan, Quantitative Summary &amp; Custom Hatches/Linetypes</div>
+    </div>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-img-wrap">
+      <img src="assets/screenshots/v3_03_ga_plan.jpg" alt="Vortex PT v3.0.0 GA Plan View">
+    </div>
+    <div class="figure-caption">
+      <strong>Figure 5.1:</strong> General Arrangement (GA) Plan workspace. Displays 11 GA Plan Layers, <code>Edit GA Style &amp; Hatches</code> button, Concrete &amp; GA Summary card (Net Slab Area <code>294.6 m&sup2;</code>, Est. Concrete Volume <code>93.8 m&sup3;</code>), framed slab/drop callouts, and floating GA Legend.
+    </div>
+  </div>
+
+  <h2>5.1 GA Plan Layers &amp; Concrete Takeoff Summary</h2>
+  <p>
+    The <strong>GA Plan</strong> workspace isolates pure concrete formwork geometry from post-tensioning tendons for structural consultants and formwork contractors. Toggle 11 dedicated layers: <code>Main Slabs</code>, <code>Drop Panels</code>, <code>Inv. / Sunken Slabs</code>, <code>Downstand Beams</code>, <code>Inverted Beams</code>, <code>Columns (Cont / Stop)</code>, <code>Structural Walls</code>, <code>Slab Openings</code>, <code>Structural Labels</code>, <code>Opening Dimensions</code>, and <code>CAD Grid</code>. The left summary panel computes <strong>Net Slab Area</strong>, <strong>Estimated Concrete Volume (m&sup3;)</strong>, Continuing/Stopped Column counts, Downstand/Inverted Beams, and Walls/Drops/Openings.
+  </p>
+
+  <h2>5.2 Interactive GA CAD Style &amp; Hatches Editor</h2>
+  <p>
+    Click <strong>Edit GA Style</strong> in the toolbar or sidebar to launch the live dark AutoCAD preview editor. Click any element directly on the preview canvas or in the element list to customize all <strong>12 structural element types</strong> (<code>slab_main</code>, <code>drop_panel</code>, <code>slab_inverted</code>, <code>slab_sunken</code>, <code>column_continuing</code>, <code>column_stopped</code>, <code>column_above</code>, <code>wall_continuing</code>, <code>wall_stopped</code>, <code>beam_downstand</code>, <code>beam_inverted</code>, <code>opening</code>):
+  </p>
+  <ul>
+    <li><strong>Colors &amp; Linetypes:</strong> Assign AutoCAD ACI swatches or custom Hex colors, lineweights, and linetypes (Continuous, Dashed, Hidden, Center).</li>
+    <li><strong>Hatches &amp; Scales:</strong> Configure ANSI/ISO hatch patterns, hatch colors, and pattern scales with live preview updates.</li>
+    <li><strong>Global GA Controls:</strong> Toggle <code>All Columns Stopped</code>, customize annotation text height (default <code>200 mm</code>) and color, and export the GA Plan directly to <code>.dwg</code> from the Fast CAD Export center.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 6: LOADING PLAN ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">06</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Structural Loading Plan &amp; Load Legend Studio</div>
+      <div class="chapter-subtitle">Area, Line &amp; Point Load Extraction, Tabular Legends &amp; DWG Export</div>
+    </div>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-img-wrap">
+      <img src="assets/screenshots/v3_04_loading_plan.jpg" alt="Vortex PT v3.0.0 Loading Plan View">
+    </div>
+    <div class="figure-caption">
+      <strong>Figure 6.1:</strong> Structural Loading Plan workspace. Displays hatched Area Load zones (<code>A1</code>, <code>A2</code>), Line Loads (<code>L1</code>), Loading Layers, Load Summary counts, one-click <code>Export Loading Plan (.dwg)</code>, and the live Loading Plan Legend (SDL, Live (U), Area m&sup2;, and Length m).
+    </div>
+  </div>
+
+  <h2>6.1 Automated Load Extraction &amp; Interactive Legend</h2>
+  <p>
+    Vortex PT automatically extracts superimposed structural loads from your model and groups identical load combinations into clean, color-coded codes:
+  </p>
+  <ul>
+    <li><strong>Area Loads (kN/m&sup2;):</strong> Hatched polygonal zones (e.g. <code>A1</code>: SDL 3.5 / Live 2.0, <code>A2</code>: SDL 3.5 / Live 22.0) with computed zone area (m&sup2;).</li>
+    <li><strong>Line Loads (kN/m):</strong> Partition and facade wall line loads (e.g. <code>L1</code>: SDL 6.0 kN/m) with total linear length (m).</li>
+    <li><strong>Point Loads (kN):</strong> Concentrated equipment or transfer loads when present in the model.</li>
+    <li><strong>Interactive Inspection &amp; Export:</strong> Hover over zones for exact load values, toggle the muted structural background, and click <strong>Export Loading Plan (.dwg)</strong> to generate a production AutoCAD drawing complete with hatches and tabular legend. Concrete self-weight is excluded from superimposed values as noted on the legend.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 7: 3D VIEWPORT & CLASH SOLVER ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">07</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">3D Spatial Viewport, Clash Detection &amp; Auto-Solver</div>
+      <div class="chapter-subtitle">Interactive 3D Orbit, Duct Penetration Engine &amp; Anti-Weaving Resolution</div>
+    </div>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-img-wrap">
+      <img src="assets/screenshots/v3_08_viewport_3d.jpg" alt="Vortex PT v3.0.0 3D Spatial Viewport">
+    </div>
+    <div class="figure-caption">
+      <strong>Figure 7.1:</strong> 3D Spatial Viewport showing the full slab, drop panels, beams, columns, openings, Latitude/Longitude tendons, XYZ orientation gizmo, and the Tendon X-8 inspection card with <code>Locate in 2D Plan</code>.
+    </div>
+  </div>
+
+  <h2>7.1 3D Camera Controls &amp; Layer Filtering</h2>
+  <p>
+    Switch to the <strong>3D</strong> workspace for full spatial verification. Use the top bar camera presets (<code>Isometric</code>, <code>Top</code>, <code>Front</code>, <code>Side</code>, <code>Fit All</code>), drag to orbit/pan, scroll to zoom, and toggle 10 color-coded layer chips: <code>Slab</code>, <code>Beams</code>, <code>Drops</code>, <code>Cols</code>, <code>Openings</code>, <code>Lat</code>, <code>Long</code>, <code>Clashes</code>, <code>Grid</code>, and <code>Axes</code>. Clicking any tendon opens its 3D summary card with a direct <strong>Locate in 2D Plan</strong> button.
+  </p>
+
+  <h2>7.2 3D Duct-to-Duct Clearance &amp; Anti-Weaving Clash Solver</h2>
+  <p>
+    When <strong>Check 3D Duct Penetrations</strong> is enabled, Vortex PT runs AABB-pruned 2D intersection checks combined with continuous absolute CGS elevations and dynamic duct heights (<code>13 mm</code> monostrand, <code>20 mm</code> 3-strand flat, <code>22 mm</code> 4/5-strand flat, <code>85 mm</code> beam duct):
+  </p>
+  <ul>
+    <li><strong>Clash Classification:</strong> Flags <code>3D_DUCT_PENETRATION</code> when vertical clearance &Delta;Z<sub>clear</sub> &lt; &minus;5 mm and <code>TENDON_WEAVING_KNOT</code> when crossing tendons alternate above/below each other along a run.</li>
+    <li><strong>UI-Only 2D Collision Layer:</strong> Collision markers display on the 2D <code>Collision Points</code> layer for inspection and are strictly excluded from CAD/DXF exports.</li>
+    <li><strong>Clash Inspector &amp; 1-Click Auto-Resolve:</strong> Click any clash marker in 2D or 3D to open the Clash Inspector. Click <strong>Auto-Resolve</strong> to automatically adjust tendon elevation while enforcing anti-weaving layer order and positive duct clearance, or use <strong>Manual Elevation Adjust</strong> (Nearest CP or Local Curve) with full snapshot-based <strong>Clash Undo</strong>.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 8: ENGINEERING COMPLIANCE & QA ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">08</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Engineering Compliance &amp; QA Diagnostics</div>
+      <div class="chapter-subtitle">ACI 318-25, PTI 6th Edition &amp; Eurocode 2 Automated Validation</div>
+    </div>
+  </div>
+
+  <h2>8.1 Automated Quality Assurance Engine</h2>
+  <p>
+    Every loaded and edited model is continuously audited against post-tensioning detailing rules. When issues are detected, an amber <strong>Warnings</strong> button appears in the top toolbar and a dismissible QA Alert banner summarizes the highest-priority finding. Click <strong>Inspect Warnings</strong> to filter <code>CRITICAL</code> vs. <code>WARNING</code> items and jump directly to the problem via <strong>Locate</strong>, <strong>Auto-Resolve</strong>, or <strong>Edit Manually</strong>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Diagnostic Rule</th>
+        <th>Severity</th>
+        <th>Engineering Check &amp; Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Local-Datum Concrete Cover</strong><br><code>COVER_VIOLATION</code></td>
+        <td><span class="pill-tag pill-crit">CRITICAL / WARN</span></td>
+        <td>Anchors top/bottom cover checks to exact local member datums (drop panel, sunken slab, up-panel, local soffit/thickness) and highlights the exact station on the Profile Viewer.</td>
+      </tr>
+      <tr>
+        <td><strong>Two Dead Ends Check</strong></td>
+        <td><span class="pill-tag pill-crit">CRITICAL</span></td>
+        <td>Detects tendons with blind Dead-End anchors on both ends, which cannot be hydraulically stressed on site.</td>
+      </tr>
+      <tr>
+        <td><strong>Two-Live &amp; Single-End Thresholds</strong></td>
+        <td><span class="pill-tag">ADVISORY</span></td>
+        <td>Compares tendon length against <code>min_two_live_length_m</code> (default <code>35.0 m</code>): flags short two-live tendons (<code>TWO_LIVE_BELOW_MIN_LENGTH</code>) and long single-live tendons (<code>LONG_TENDON_REQUIRES_TWO_LIVE</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>3D Duct Penetration &amp; Weaving</strong></td>
+        <td><span class="pill-tag pill-crit">CRITICAL</span></td>
+        <td>Identifies physical duct collisions and weaving knots across crossing Latitude, Longitude, and beam tendons (see Chapter 7).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== CHAPTER 9: MINIMUM REINFORCEMENT STUDIO ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">09</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Minimum Reinforcement Studio (Rebar BETA)</div>
+      <div class="chapter-subtitle">ACI 318-25 Top Support Mats, 12 m Stock Bar Ladder &amp; Kholy RFT Dynamic Blocks</div>
+    </div>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-img-wrap">
+      <img src="assets/screenshots/v3_07_rebar_studio.jpg" alt="Vortex PT v3.0.0 Rebar Studio">
+    </div>
+    <div class="figure-caption">
+      <strong>Figure 9.1:</strong> Rebar (BETA) Studio after running <code>Auto-Draw Min RFT</code> (24 mats &amp; 3 opening trimmers, <code>2.93 t</code>). Shows Design Criteria (<code>T12 @ 200 mm</code>), Slab Fabric Mesh controls, Layers &amp; Visibility, and the right-hand ACI 318-25 Rebar Properties Inspector.
+    </div>
+  </div>
+
+  <h2>9.1 Auto-Draw Min RFT &amp; 12 m Stock Bar Ladder</h2>
+  <ul>
+    <li><strong>One-Click Generation:</strong> Click <strong>Auto-Draw Min RFT</strong> to generate ACI 318-25 minimum top reinforcement mats over all columns and walls, plus diagonal/orthogonal <strong>Opening Trimmer Bars</strong> around slab openings.</li>
+    <li><strong>12 m Stock Bar Ladder Snapping:</strong> All generated bar lengths automatically snap to waste-free standard 12 m cut increments (<code>2400</code>, <code>3000</code>, <code>3600</code>, <code>4000</code>, <code>4800</code>, <code>5000</code>, <code>6000</code>, <code>7000</code>, <code>8000</code>, <code>9000</code>, <code>9600</code>, <code>12000 mm</code>).</li>
+    <li><strong>Slab Fabric Mesh:</strong> Configure Bottom Mesh (e.g. <code>T10 @ 250 mm</code>) and Conditional Top Mesh (e.g. <code>T10 @ 300 mm</code> where slab thickness &ge; <code>200 mm</code>) with customizable plan callout notes.</li>
+  </ul>
+
+  <h2>9.2 Interactive Kholy RFT Dynamic Block Editor &amp; CAD Export</h2>
+  <p>
+    Click any mat, trimmer, or mesh on the canvas (or click <strong>+ Add Bar</strong>) to edit live properties: Block Type (11 Kholy RFT blocks including <code>S-BAR</code>, <code>L-BAR</code>, <code>U-BAR</code>, <code>2U-BAR</code>, <code>2L-BAR</code>, <code>UL-BAR</code>, <code>TOP &amp; BOT</code>, <code>KHOLY OPENING BARS</code>, and <code>KHOLY RFT MESH</code>), Diameter (<code>T10–T32</code>), Bar Count, Spacing, Length, Distribution Width, Hook/Leg Lengths, and Rotation. Click <strong>Export RFT to CAD</strong> to output native AutoCAD DWG drawings using <code>KHOLY RFT DYNAMIC BLOCK V4.dwg</code> (with automatic DXF fallback if AutoCAD batch mode is unavailable).
+  </p>
+</div>
+
+<!-- ==================== CHAPTER 10: SCHEDULES, TOGGLES & TAKEOFF ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">10</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Fabrication Schedules, Column Toggles &amp; Material Takeoff</div>
+      <div class="chapter-subtitle">2-Line Export Switches, Duct Grout Volume, Chair Summaries &amp; Site Stressing Reports</div>
+    </div>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-img-wrap">
+      <img src="assets/screenshots/v3_05_schedules_cutting.jpg" alt="Vortex PT v3.0.0 Cutting Lengths Schedule">
+    </div>
+    <div class="figure-caption">
+      <strong>Figure 10.1:</strong> Schedules &amp; Takeoff — <em>Cutting Lengths (Combined)</em>. Displays the 2-line Fluent column export toggle switches beneath each header (<code>Tendon ID</code>, <code>Strands</code>, <code>Live Anchors</code>, <code>Length</code>, <code>Cutting</code>, <code>Wedges</code>, <code>Duct</code>, <code>Weight</code>, <code>Total Elong.</code>, <code>Grout (L [m&sup3;])</code>, <code>Chair Wt</code>).
+    </div>
+  </div>
+
+  <div class="figure-card">
+    <div class="figure-img-wrap">
+      <img src="assets/screenshots/v3_06_schedules_takeoff.jpg" alt="Vortex PT v3.0.0 Project Takeoff">
+    </div>
+    <div class="figure-caption">
+      <strong>Figure 10.2:</strong> Schedules &amp; Takeoff — <em>Project Takeoff</em> summary tab showing Slab Area, Dominant Thickness, member counts, Total Strand Length &amp; Weight (kg &amp; tons), Tendon Rates (<code>m&sup2;/kg</code>, <code>m&sup2;/ton</code>), PT Rate (<code>kg/m&sup2;</code>), and Live/Dead Anchor totals.
+    </div>
+  </div>
+
+  <h2>10.1 Schedule Sub-Tabs, Column Export Toggles &amp; Reports</h2>
+  <ul>
+    <li><strong>5 Interactive Sub-Tabs:</strong> <em>Cutting Lengths (Combined)</em>, <em>Latitude Direction (X)</em>, <em>Longitude Direction (Y)</em>, <em>Chair Heights</em> (with <code>3-Strand</code> &amp; <code>5-Strand</code> columns and optional separate Dead-End Chair tables), and <em>Project Takeoff</em>. Double-click any tendon row to jump straight to it on the 2D Model Plan.</li>
+    <li><strong>2-Line Fluent Column Export Toggles:</strong> Toggle switches beneath each column header (plus <strong>Invert Toggles</strong> and <strong>All ON</strong>) stay visible in the UI while controlling which columns appear in exported Excel (<code>.xlsx</code>) and AutoCAD DWG schedule tables.</li>
+    <li><strong>Duct Grout Volume &amp; Site Stressing Report:</strong> Automatically computes grout volume per tendon in Liters and cubic meters (<code>L (m&sup3;)</code>). From Fast CAD Export, generate the <strong>Site Stressing &amp; Chair Execution Report (.xlsx)</strong> featuring ACI/PTI <strong>&plusmn;7%</strong> field elongation tolerance bounds and site sign-off columns.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 11: FAST CAD EXPORT & AUTOCAD STANDARDS ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">11</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Fast CAD Export Center &amp; AutoCAD Production Standards</div>
+      <div class="chapter-subtitle">Universal AutoCAD Discovery, Formwork Block Grouping, BLOQUE1 Tags &amp; Layering</div>
+    </div>
+  </div>
+
+  <h2>11.1 Unified Fast CAD Export Center</h2>
+  <p>
+    Click <strong>Export</strong> in the top toolbar to launch the Fast CAD Export Center. Select your Drawing Mode (<strong>Shop Drawing</strong>, <strong>Design Drawing</strong>, or <strong>RFT Minimum (BETA)</strong>) and toggle any combination of 6 deliverables in a single batch:
+  </p>
+  <div class="card-grid-2">
+    <div class="spec-box">
+      <div class="spec-label">CAD Deliverables (.dwg / .dxf)</div>
+      <div class="spec-sub">
+        &bull; <strong>CAD Shop / Design / RFT Drawing (.dwg)</strong><br>
+        &bull; <strong>Separate Latitude &amp; Longitude Drawings</strong> (or Side-by-Side Dual Plan [Recommended] / Combined)<br>
+        &bull; <strong>General Arrangement Plan (GA + Legend) (.dwg)</strong><br>
+        &bull; <strong>Loading Plan (Area, Line &amp; Point Loads + Legend) (.dwg)</strong>
+      </div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">Spreadsheet &amp; Field Deliverables (.xlsx)</div>
+      <div class="spec-sub">
+        &bull; <strong>Excel Takeoff &amp; Cutting Schedules (.xlsx)</strong> — multi-tab workbook synced to your active column toggles.<br>
+        &bull; <strong>Site Stressing &amp; Chair Execution Report (.xlsx)</strong> — field elongation log with ACI/PTI &plusmn;7% tolerance checks.<br>
+        &bull; <strong>Quick Shortcut:</strong> Link directly to <em>CAD &amp; Table Settings</em> or <em>Save / Convert (.cpt / .inp)</em> from the modal footer.
+      </div>
+    </div>
+  </div>
+
+  <h2>11.2 Universal AutoCAD Discovery &amp; Shop Drawing Standards</h2>
+  <ul>
+    <li><strong>AutoCAD 2012–2028+ Auto-Discovery:</strong> Automatically scans Windows Registry and drives (<code>C:</code>, <code>D:</code>, <code>E:</code>) for AutoCAD, Architecture, Civil 3D, MEP, Mechanical, and LT, executing ultra-fast headless <code>accoreconsole.exe</code> with seamless fallback to <code>acad.exe</code> batch mode.</li>
+    <li><strong>Formwork Block Encapsulation:</strong> Groups all background concrete geometry into a single <code>STRUCTURAL_FORMWORK_PLAN</code> block on <code>S-FORMWORK-BLOCK</code>, leaving tendons, chairs, anchors, and ID blocks loose for effortless window selection.</li>
+    <li><strong>Directional Layers &amp; Dimension Styles:</strong> Exports dedicated <code>*-X</code> (Latitude) and <code>*-Y</code> (Longitude) layers, separates <code>PT_LONGITUDINAL_DIMS</code> and <code>PT_SPACING_DIMS</code>, shifts anchor <code>CL *</code> callouts outward into the slab margin, and auto-splits CAD tables exceeding <code>20 rows</code>.</li>
+  </ul>
+
+  <h2>11.3 Single-Side Slope-Aligned Tendon ID Block System</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Block Geometry</th>
+        <th>Attribute Tag</th>
+        <th>Function &amp; BIM Metadata</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Top Hexagon</strong></td>
+        <td><code>ID-PLAN</code></td>
+        <td>Directional axis indicator (<code>X</code> for Latitude, <code>Y</code> for Longitude).</td>
+      </tr>
+      <tr>
+        <td><strong>Bottom Hexagon</strong></td>
+        <td><code>ID-NUMBER</code></td>
+        <td>Sequence number within the floor plate (e.g., <code>01</code>, <code>08</code>, <code>16</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Center Circle</strong></td>
+        <td><code>STRANDS</code></td>
+        <td>Fabricated strand count in the bundle (e.g., <code>2</code>, <code>4</code>, <code>5</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Invisible Attributes</strong></td>
+        <td><code>MARK</code>, <code>LENGTH</code>, <code>CUT-LENGTH</code>, <code>ELONGATION1</code>, <code>ELONGATION2</code>, <code>SLAB</code></td>
+        <td>Non-printing BIM metadata for automated contractor BOM extraction; quadrant-normalized so text is never mirrored or upside down.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== CHAPTER 12: SETTINGS & TEMPLATES ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">12</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Quick Settings, Preferences &amp; Persistent Templates</div>
+      <div class="chapter-subtitle">Context-Aware Drawer, 51+ Engineering Parameters, AppData Isolation &amp; Themes</div>
+    </div>
+  </div>
+
+  <h2>12.1 Contextual Quick Settings Drawer &amp; 5-Category Console</h2>
+  <p>
+    Click <strong>Quick Settings</strong> in the top toolbar from any workspace to open the slide-over drawer tailored to your active view (<em>Model &amp; QA</em>, <em>GA Plan</em>, <em>Schedules &amp; Elongation</em>, <em>Rebar Detailing</em>, <em>3D &amp; Clash</em>, or <em>CAD Export</em>). Changes apply immediately to your loaded model. For all 51+ parameters, open <strong>Settings</strong> from the bottom of the Navigation Rail across 5 categories: <strong>Chairs &amp; Detailing</strong>, <strong>Strands &amp; QA</strong>, <strong>CAD &amp; Output</strong>, <strong>Rebar (BETA)</strong>, and <strong>System &amp; License</strong>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Key Parameter</th>
+        <th>Default</th>
+        <th>Engineering &amp; Detailing Effect</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Chair Spacing / Rounding</strong></td>
+        <td><code>1000 mm</code> / <code>5 mm</code></td>
+        <td>Intermediate support spacing along spans and inventory rounding increment (<code>1/2/5/10/25 mm</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Low / High Chair Deductions</strong></td>
+        <td><code>15 mm</code> / <code>10 mm</code></td>
+        <td>Subtracted from CGS elevation for rebar clearance; minimum physical chair clamped at <code>20 mm</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Strand Diameter &amp; Weight</strong></td>
+        <td><code>12.7 mm</code> / <code>0.775 kg/m</code></td>
+        <td>Supports <code>12.7 mm</code> (0.5") and <code>15.2 mm</code> (0.6") strands; optional cutting-tail weight &amp; jack elongation deduction.</td>
+      </tr>
+      <tr>
+        <td><strong>Tendon ID &amp; Anchor Blocks</strong></td>
+        <td><code>Vortex-PT-ID-PTP</code> / <code>LIVEND</code> / <code>DEADEND</code> / <code>PAN</code></td>
+        <td>Select from synced template blocks (including <code>Vortex-BT-ID</code>, <code>BLOQUE1</code>) and configure ACI tendon colors.</td>
+      </tr>
+      <tr>
+        <td><strong>Window Backdrop Theme</strong></td>
+        <td><code>Mica Alt</code></td>
+        <td>Choose <code>Mica Alt</code>, <code>Mica</code>, or <code>Dark Solid</code> (recommended for multi-monitor Windows 11 HDR setups).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>12.2 Persistent AppData Templates &amp; Zero-Overwrite Upgrades</h2>
+  <p>
+    Active user templates (<code>blocks.dwg</code>, <code>blocks.dxf</code>, <code>KHOLY RFT DYNAMIC BLOCK V4.dwg</code>) and <code>settings.json</code> are stored in <code>%APPDATA%\VortexPT\templates\</code>, completely isolated from <code>C:\Program Files\Vortex PT</code>. Software updates never overwrite your custom blocks. Use <strong>Edit in AutoCAD</strong>, <strong>Sync Blocks</strong> (clones temporarily to avoid file-lock hangs when open in AutoCAD), <strong>Open Folder</strong>, or <strong>Reset Defaults</strong> (creates a timestamped backup before restoring factory blocks).
+  </p>
+</div>
+
+<!-- ==================== CHAPTER 13: LICENSING & AUTO-UPDATES ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">13</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Hardware-Locked Cloud Licensing &amp; Silent Auto-Updates</div>
+      <div class="chapter-subtitle">24/7 Cloud Activation, 30-Day Offline Lease &amp; In-Place Upgrades</div>
+    </div>
+  </div>
+
+  <div class="card-grid-2">
+    <div class="spec-box">
+      <div class="spec-label">Cloud Licensing &amp; Offline Grace</div>
+      <div class="spec-value">Zero-Friction Activation</div>
+      <div class="spec-sub">
+        1. Paste your issued key (<code>VTX-CLOUD-...</code>) in <strong>Settings &rarr; System &amp; License</strong> and click <strong>Activate</strong>.<br>
+        2. The license binds permanently to your workstation hardware via the 24/7 cloud server.<br>
+        3. <strong>1-Click Remote Renewals:</strong> Click <strong>Sync License</strong> to pull extended expiration dates without re-keying.<br>
+        4. <strong>30-Day Offline Lease:</strong> Signed DPAPI lease lets you work offline on job sites for up to 30 days.<br>
+        5. <strong>Air-Gapped Fallback:</strong> Offline <code>VTX2-...</code> keys activate with zero internet access.
+      </div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">Silent Background Auto-Updater</div>
+      <div class="spec-value">1-Click In-Place Upgrades</div>
+      <div class="spec-sub">
+        1. Vortex PT checks GitHub Releases on startup and via <strong>Check for Updates</strong> in Settings.<br>
+        2. New installers download quietly in the background without modal interruptions.<br>
+        3. Click <strong>Restart &amp; Install</strong> to run a silent upgrade (<code>/VERYSILENT</code>) that replaces binaries in seconds while preserving all <code>%APPDATA%\VortexPT</code> settings and custom CAD blocks.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 14: SHORTCUTS, SPECS & SUPPORT ==================== -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">14</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Keyboard Shortcuts, Strand Specifications &amp; Support</div>
+      <div class="chapter-subtitle">Complete Keybindings, ASTM A416 Strand Tables &amp; Direct Developer Contact</div>
+    </div>
+  </div>
+
+  <h2>14.1 Complete v3.0.0 Keyboard Shortcut Reference</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Shortcut</th>
+        <th>Command / Action</th>
+        <th>Context</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd> / <kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>Open Global Command Palette (Actions, Views &amp; Tendon Search)</td><td>Global</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd></td><td>Open RAM Concept (<code>.cpt</code>) or ADAPT-Builder (<code>.adm</code> / <code>.inp</code>)</td><td>Global</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Open Save / Convert Structural Model (<code>.cpt</code> &harr; <code>.inp</code>)</td><td>Global (Model Loaded)</td></tr>
+      <tr><td><kbd>F3</kbd> / <kbd>F8</kbd></td><td>Toggle Master CAD Object Snap (<code>F3</code>) / Ortho Lock (<code>F8</code>)</td><td>2D Edit Mode</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Undo / Redo Control Point &amp; Tendon Edits</td><td>2D Edit Mode</td></tr>
+      <tr><td><kbd>Spacebar</kbd> / <kbd>F</kbd></td><td>Fit Structural Floor Plate to Viewport Extents</td><td>2D / GA / Loading</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Clear Tendon Selection &amp; Close Active Panels</td><td>Global</td></tr>
+    </tbody>
+  </table>
+
+  <h2>14.2 Standard Post-Tensioning Strand Specifications (ASTM A416 Grade 270)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Engineering Property</th>
+        <th>0.5" (12.7 mm) Strand</th>
+        <th>0.6" (15.2 mm) Strand</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Nominal Cross-Sectional Area (A<sub>ps</sub>)</td><td><code>98.7 mm&sup2;</code> (0.153 in&sup2;)</td><td><code>140.0 mm&sup2;</code> (0.217 in&sup2;)</td></tr>
+      <tr><td>Nominal Unit Weight</td><td><code>0.775 kg/m</code> (0.521 lb/ft)</td><td><code>1.102 kg/m</code> (0.740 lb/ft)</td></tr>
+      <tr><td>Modulus of Elasticity (E<sub>p</sub>)</td><td><code>195,000 MPa</code> (28,500 ksi)</td><td><code>195,000 MPa</code> (28,500 ksi)</td></tr>
+      <tr><td>Minimum Breaking Strength (P<sub>pu</sub>)</td><td><code>183.7 kN</code> (41.3 kips)</td><td><code>260.7 kN</code> (58.6 kips)</td></tr>
+      <tr><td>Initial Jacking Force (0.80 f<sub>pu</sub>)</td><td><code>147.0 kN</code></td><td><code>208.6 kN</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>14.3 Quick Troubleshooting</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Symptom</th>
+        <th>Resolution</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>DWG Export falls back to DXF</strong></td><td>Verify AutoCAD (2012–2028+) is installed; close any modal dialog in AutoCAD and click <strong>Sync Blocks</strong> in Settings.</td></tr>
+      <tr><td><strong>ADAPT .adm missing companion file</strong></td><td>Export <code>File &rarr; Export &rarr; Generic Model (*.inp / *.inb)</code> from ADAPT-Builder into the same folder with matching name.</td></tr>
+      <tr><td><strong>Multi-monitor HDR blur/tint</strong></td><td>Switch Window Backdrop Theme to <code>Dark Solid</code> in <strong>Settings &rarr; System &amp; License</strong>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-tip" style="background:#F0FDF4; border:1px solid #86EFAC; border-left: 4px solid #16A34A;">
+    <div class="callout-icon">💬</div>
+    <div class="callout-body">
+      <div class="callout-title" style="color:#166534; font-size:10.5pt;">Direct WhatsApp Technical Support &amp; Licensing Inquiries</div>
+      <p style="color:#15803D; margin:3px 0 7px 0; font-size:9pt;">
+        For software license activations, renewals, custom AutoCAD template integration, or direct engineering support, contact the developer directly via WhatsApp:
+      </p>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-family:'IBM Plex Mono', monospace; font-size:11.5pt; font-weight:700; color:#166534; background:#DCFCE7; padding:4px 11px; border-radius:6px; border:1px solid #BBF7D0;">
+          +20 155 222 8306
+        </span>
+        <a href="https://wa.me/201552228306" target="_blank" style="display:inline-block; background:#16A34A; color:#FFFFFF; font-weight:600; padding:5px 13px; border-radius:6px; text-decoration:none; font-size:9pt;">
+          Open WhatsApp Chat &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
