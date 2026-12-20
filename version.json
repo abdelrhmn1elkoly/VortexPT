@@ -1,0 +1,6 @@
+{
+  "latest_version": "3.0.4",
+  "release_date": "2026-12-19",
+  "download_url": "https://github.com/abdelrhmn1elkoly/VortexPT/releases/download/v3.0.4/VortexPT-Setup-3.0.4.exe",
+  "release_notes": "Vortex PT 3.0.4 Release:\n• Interactive CAD Distribution-Length Grips: Drag cyan stretch arrow grips directly on the Rebar plan to resize distribution width (Band DIM) and bar endpoints with live preview and automatic bar-count recounting.\n• Fixed Rebar Inspector Editing: Band DIM, Spacing, and Length now commit cleanly on Enter/blur with quick -200/-100/+100/+200 mm buttons and exact mm display.\n• Global Delete Key in Edit Mode: Press Delete to remove selected tendons/control points, rebar bars, or loads (in Edit Loads mode) without clicking sidebar buttons.\n• Loading Plan RAM-Style Edit Mode: Entering Edit Loads or the Loads Editor tab automatically hides CAD hatched overlays and shows stacked raw RAM loads with framing & case filtering; Done Editing recalculates and restores CAD hatches. Removed hardcoded occupancy Quick Load Presets.\n• No-Tendon / Unstressed Area Rebar Rules: Facing/isolated core walls without parallel PT tendons now emit TOP & BOT bars (T16@150 Top / T16@200 Bot), opening-shadow upgrades use T16-200 Bot, and non-core cable-free zones >1.60 m emit T16@200 Top & Bot."
+}
