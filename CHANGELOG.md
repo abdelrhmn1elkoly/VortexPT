@@ -4,6 +4,17 @@ All notable changes to the **Vortex PT** Post-Tensioning Shop Drawing & Analysis
 
 ---
 
+## [4.1.1] - 2026-12-28
+
+### Highlights: Pour Strip Pan-Box Fix, Dynamic Anchor Visibility, Block Sync & Rebar Refinements
+
+### Added & Improved
+- **Pour Strip vs. Pan Box Fix**: Auto-detects Pour Strip slabs and interactive Pour Strips / Construction Joints as temporary voids for Pan Box detection without changing slab area.
+- **Unified Dynamic Anchor Block & Block Sync**: One dynamic block with per-end AutoCAD Visibility states via `acad.exe` COM (`LM:setdynpropvalue`), plus force-sync DXF caching and visibility discovery.
+- **Tendon ID Placement**: Defaults to `LIVE > Slab Edge > Left (Lat) / Top (Long)` with matching edge alignment.
+- **Rebar Refinements**: Shear wall column-equivalent ACI sizing, `1.5 m` clear-gap split threshold (`L >= 3.5 m`), cantilever `max(1.5*L_cant, L_int/5, 1.00 m)` back-span, wall-supported overhang downgrade to `INTERIOR`, and skipping trimmers up to `500 × 500 mm`.
+
+---
 ## [4.0.1] - 2026-12-23
 
 ### 🚀 Highlights: Temperature Load Units (°C), Auto-Updater Fix, ADAPT Load Roundtrip & GA Plan Blocks
