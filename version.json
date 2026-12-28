@@ -1,0 +1,8 @@
+{
+  "latest_version": "4.1.1",
+  "min_supported_version": "4.1.1",
+  "force_update": true,
+  "release_date": "2026-12-28",
+  "download_url": "https://github.com/abdelrhmn1elkoly/VortexPT/releases/download/v4.1.1/VortexPT-Setup-4.1.1.exe",
+  "release_notes": "Pour Strip vs Pan Box fix, Unified Dynamic Anchor Block with Visibility States, Block Sync fix, Tendon ID default placement (LIVE > Edge > Left/Top), and Shear Wall / Cantilever / Opening Trimmer rebar refinements."
+}
